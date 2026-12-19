@@ -16,3 +16,23 @@ nvim/lazy-lock.json
 zed/prompts/
 .DS_Store
 **/.claude/
+
+# never commit secrets (keep at the end: later rules win over the allow rules above)
+.env
+.env.*
+.envrc
+.netrc
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ecdsa*
+id_ed25519*
+credentials
+credentials.*
+.git-credentials
+hosts.yml
+secrets.*
+*.secret
