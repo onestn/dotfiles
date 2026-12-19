@@ -1,7 +1,12 @@
-return {
-  "Vigemus/iron.nvim",
-  ft = { "python", "lua", "sh", "rust", "scala", "zig" },
-  config = function()
+vim.pack.add({ "https://github.com/Vigemus/iron.nvim" })
+
+-- Set up on the first matching filetype, then drop the autocmd for all of them
+local group = vim.api.nvim_create_augroup("UserLoad_iron", { clear = true })
+vim.api.nvim_create_autocmd("FileType", {
+  group = group,
+  pattern = { "python", "lua", "sh", "rust", "scala", "zig" },
+  callback = function()
+    vim.api.nvim_clear_autocmds({ group = group })
     local iron = require("iron.core")
     iron.setup({
       config = {
@@ -15,7 +20,7 @@ return {
           },
           lua    = { command = { "lua" } },
           sh     = { command = { "zsh" } },
-	        rust   = { command = { "evcxr" } },
+          rust   = { command = { "evcxr" } },
         },
         repl_open_cmd = require("iron.view").split.vertical.botright(0.4),
         preferred = { "python", "lua", "sh", "rust" },
@@ -24,5 +29,4 @@ return {
       ignore_blank_lines = true,
     })
   end,
-}
-
+})

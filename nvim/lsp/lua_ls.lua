@@ -21,5 +21,4 @@ return {
   },
 
   capabilities = lsp.capabilities,
-  on_attach = lsp.on_attach,
 }
