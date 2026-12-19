@@ -29,7 +29,11 @@
   {
     "context": "Terminal",
     "bindings": {
-      "ctrl-;": "workspace::ToggleBottomDock"
+      "ctrl-;": "workspace::ToggleBottomDock",
+      "shift-enter": [
+        "terminal::SendText",
+        "\u001b\r"
+      ]
     }
   },
 
