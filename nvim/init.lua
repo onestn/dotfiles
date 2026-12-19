@@ -15,6 +15,9 @@ vim.api.nvim_create_autocmd("PackChanged", {
       if result.code ~= 0 then
         vim.notify("Failed to build " .. name .. "\n" .. (result.stderr or ""), vim.log.levels.ERROR)
       end
+    elseif name == "nvim-treesitter" and kind == "update" then
+      -- parsers must match the plugin version
+      vim.schedule(function() vim.cmd("TSUpdate") end)
     end
   end,
 })

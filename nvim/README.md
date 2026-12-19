@@ -17,7 +17,7 @@ Structre is as follows. Plugins are managed with the built-in `vim.pack`(`:h vim
 │   │   ├── keymaps.lua      # every keymap
 │   │   ├── lsp.lua
 │   │   └── options.lua
-│   └── util/
+│   └── util/                # helpers (LSP server list, test runner, deferred setup)
 ├── plugin/                  # one file per plugin: vim.pack.add() + setup
 │   ├── 00-catppuccin.lua    # sourced alphabetically, so numbered files go first
 │   ├── 01-libs.lua

@@ -6,8 +6,17 @@ local map = vim.keymap.set
 -- Diagnostic
 map("n", "gl", function() vim.diagnostic.open_float({ scope = "line" }) end, { desc = "Diagnostic: Show line diagnostics" })
 
+-- Windows
+map("n", "<C-h>", "<C-w>h", { desc = "Window: Left" })
+map("n", "<C-j>", "<C-w>j", { desc = "Window: Down" })
+map("n", "<C-k>", "<C-w>k", { desc = "Window: Up" })
+map("n", "<C-l>", "<C-w>l", { desc = "Window: Right" })
+
 -- Telescope
 map("n", "<leader>ff", function() require("telescope.builtin").find_files() end, { desc = "Telescope: Find files" })
+map("n", "<leader>fg", function() require("telescope.builtin").live_grep() end, { desc = "Telescope: Find text" })
+map("n", "<leader>fb", function() require("telescope.builtin").buffers() end, { desc = "Telescope: Find buffers" })
+map("n", "<leader>fr", function() require("telescope.builtin").oldfiles() end, { desc = "Telescope: Recent files" })
 
 -- Terminal
 map("t", "<Esc>", [[<C-\><C-n>]], { desc = "Terminal: Leave terminal mode" })
@@ -48,6 +57,30 @@ map("n", "<leader>crp", function()
   vim.notify(require("code_runner").get_project_command() or "No run command for this project")
 end, { desc = "CodeRunner: Show command for this project" })
 
+-- Tests: a test under the cursor, or everything
+map("n", "<leader>rt", function() require("util.test").nearest() end, { desc = "Test: Run test under cursor" })
+map("n", "<leader>rT", function() require("util.test").all() end, { desc = "Test: Run all tests" })
+
+-- Debug
+local function dap(fn, ...)
+  local args = { ... }
+  return function() require("dap")[fn](unpack(args)) end
+end
+map("n", "<leader>bb", dap("toggle_breakpoint"), { desc = "Debug: Toggle breakpoint" })
+map("n", "<leader>bB", function()
+  vim.ui.input({ prompt = "Break when: " }, function(cond)
+    if cond and cond ~= "" then require("dap").set_breakpoint(cond) end
+  end)
+end, { desc = "Debug: Conditional breakpoint" })
+map("n", "<leader>bc", dap("continue"), { desc = "Debug: Start/Continue" })
+map("n", "<leader>bn", dap("step_over"), { desc = "Debug: Step over (next)" })
+map("n", "<leader>bi", dap("step_into"), { desc = "Debug: Step into" })
+map("n", "<leader>bo", dap("step_out"), { desc = "Debug: Step out" })
+map("n", "<leader>bq", dap("terminate"), { desc = "Debug: Quit" })
+map("n", "<leader>bv", "<cmd>DapViewToggle<cr>", { desc = "Debug: Toggle panel" })
+map({ "n", "x" }, "<leader>bw", "<cmd>DapViewWatch<cr>", { desc = "Debug: Watch expression" })
+map("n", "<leader>bt", function() require("util.test").debug() end, { desc = "Debug: Test under cursor" })
+
 -- Iron (REPL)
 local function iron(fn, ...)
   local n, args = select("#", ...), { ... }
@@ -84,9 +117,29 @@ vim.api.nvim_create_autocmd("LspAttach", {
     lmap("n", "grt", "<cmd>Telescope lsp_type_definitions<cr>", "Type definitions")
 
     lmap({ "n", "x" }, "<leader>ca", vim.lsp.buf.code_action, "Code actions")
+    lmap({ "n", "x" }, "<leader>cf", vim.lsp.buf.format, "Format")
+    lmap("n", "<leader>ch", function()
+      vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({ bufnr = ev.buf }), { bufnr = ev.buf })
+    end, "Toggle inlay hints")
+    lmap("n", "<leader>fs", "<cmd>Telescope lsp_dynamic_workspace_symbols<cr>", "Find symbols")
     lmap("n", "<leader>rn", vim.lsp.buf.rename, "Rename symbol")
     lmap("n", "<leader>rs", "<cmd>lsp restart<cr>", "Restart server")
     lmap("n", "<leader>d", vim.diagnostic.open_float, "Line diagnostics")
     lmap("n", "<leader>D", "<cmd>Telescope diagnostics bufnr=0<cr>", "Buffer diagnostics")
+
+    local client = vim.lsp.get_client_by_id(ev.data.client_id)
+    if client and client.name == "rust-analyzer" then
+      local function rust(lhs, args, desc)
+        map("n", lhs, function() vim.cmd.RustLsp(args) end, { buf = ev.buf, desc = "Rust: " .. desc })
+      end
+      rust("<leader>Re", { "explainError", "current" }, "Explain error (rustc --explain)")
+      rust("<leader>Rd", { "renderDiagnostic", "current" }, "Full compiler message")
+      rust("<leader>Rm", "expandMacro", "Expand macro")
+      rust("<leader>Ro", "openDocs", "Open docs.rs")
+      rust("<leader>Rr", "runnables", "Pick something to run")
+      rust("<leader>Rb", "debuggables", "Pick something to debug")
+      rust("<leader>Rc", "openCargo", "Open Cargo.toml")
+      rust("<leader>Rp", "parentModule", "Go to parent module")
+    end
   end,
 })

@@ -1,4 +1,9 @@
-vim.pack.add({ "https://github.com/neovim/nvim-lspconfig" })
+vim.pack.add({
+  "https://github.com/neovim/nvim-lspconfig",
+  -- config.lsp needs the capabilities of these two
+  "https://github.com/antosha417/nvim-lsp-file-operations",
+  "https://github.com/hrsh7th/cmp-nvim-lsp",
+})
 
 local lsp = require("config.lsp")
 lsp.setup_diagnostics()

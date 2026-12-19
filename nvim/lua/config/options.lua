@@ -1,3 +1,6 @@
+-- no plugin uses the Python provider, and looking for it slows down Python files
+vim.g.loaded_python3_provider = 0
+
 vim.opt.encoding = "utf-8"
 vim.opt.number = true
 vim.opt.showcmd = true

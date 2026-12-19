@@ -7,8 +7,11 @@ vim.api.nvim_create_autocmd("FileType", {
   pattern = { "python", "rust" },
   callback = function()
     vim.api.nvim_clear_autocmds({ group = group })
-    require("uv").setup({
-      picker_integration = true,
-    })
+    -- loads telescope for its picker
+    require("util.later")(function()
+      require("uv").setup({
+        picker_integration = true,
+      })
+    end)
   end,
 })

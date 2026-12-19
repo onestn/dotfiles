@@ -1,7 +1,4 @@
-vim.pack.add({
-  "https://github.com/nvim-tree/nvim-tree.lua",
-  "https://github.com/antosha417/nvim-lsp-file-operations",
-})
+vim.pack.add({ "https://github.com/nvim-tree/nvim-tree.lua" })
 
 vim.g.loaded_netrw = 1
 vim.g.loaded_netrwPlugin = 1
