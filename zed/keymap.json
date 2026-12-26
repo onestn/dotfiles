@@ -51,7 +51,7 @@
     }
   },
 
-  // Focus navigation: ctrl-hjkl로 pane/dock 이동
+  // Focus navigation: move between panes/docks with ctrl-hjkl
   {
     "context": "(VimControl && !menu) || (Dock && !Terminal)",
     "bindings": {
