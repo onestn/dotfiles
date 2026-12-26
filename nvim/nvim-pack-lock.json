@@ -114,6 +114,11 @@
       "rev": "d0eec75532054052517b493f70d9e804fb40a35c",
       "src": "https://github.com/MeanderingProgrammer/render-markdown.nvim"
     },
+    "rex-navigator.nvim": {
+      "rev": "f119e181a27030efda5a167e46fb58de4201ccbe",
+      "src": "https://github.com/baggiponte/rex-navigator.nvim",
+      "version": ">=0.0.0"
+    },
     "rustaceanvim": {
       "rev": "df10b902a13c4dc4283370c8b1f894dee52c4c7f",
       "src": "https://github.com/mrcjkb/rustaceanvim",
