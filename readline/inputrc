@@ -1,0 +1,5 @@
+# Keep the system defaults (/etc/inputrc is not read automatically when a user inputrc is set)
+$include /etc/inputrc
+
+# Case-insensitive tab completion
+set completion-ignore-case on

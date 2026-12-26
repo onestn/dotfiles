@@ -12,9 +12,15 @@
 !zed/**
 !rex/
 !rex/**
+!fish/
+!fish/**
+!readline/
+!readline/**
 
 # ignore specific files
 zed/prompts/
+# machine-local state written by fish
+fish/fish_variables*
 .DS_Store
 **/.claude/
 
